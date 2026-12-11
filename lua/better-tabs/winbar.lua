@@ -275,15 +275,17 @@ function M.setup_autocmds()
         }
     )
 
-    vim.api.nvim_create_autocmd(
-        { "BufModifiedSet", "BufWritePost" },
-        {
-            group = augroup,
-            callback = function()
-                M.refresh(vim.api.nvim_get_current_win())
-            end,
-        }
-    )
+    -- BufModifiedSet was removed in Neovim 0.13: use OptionSet "modified".
+    vim.api.nvim_create_autocmd({ "OptionSet", "BufWritePost" }, {
+        group = augroup,
+        pattern = { "modified", "*" },
+        callback = function(args)
+            if args.event == "OptionSet" and args.match ~= "modified" then
+                return
+            end
+            M.refresh(vim.api.nvim_get_current_win())
+        end,
+    })
 
     vim.api.nvim_create_autocmd("DiagnosticChanged", {
         group = augroup,

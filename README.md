@@ -3,7 +3,7 @@
 > A minimal Neovim plugin that implements window-specific buffer management.
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Neovim](https://img.shields.io/badge/neovim-0.11%2B-green.svg)
+![Neovim](https://img.shields.io/badge/neovim-v0.13.0-green.svg)
 
 `better-tabs` completely changes the Neovim buffer + window workflow. Each window maintains its own buffer list with tab-like navigation and visual indicators.
 
@@ -22,7 +22,7 @@
 
 ## Requirements
 
-- Neovim 0.11 (probabbly work on other versions too)
+- Neovim v0.13.0
 - Telescope (optional, for the buffer picker)
 
 ## Installation
@@ -58,7 +58,7 @@ require("better-tabs").setup()
 | `:BetterTabsPrevBuffer` | Navigate to previous buffer |
 | `:BetterTabsMoveNext` | Move buffer to next window |
 | `:BetterTabsMovePrev` | Move buffer to previous window |
-| `:BetterTabsCloseBuffer` | Close current buffer from window |
+| `:BetterTabsCloseBuffer` | Close current buffer from window (closes the window too when it was the last buffer and other windows exist) |
 | `:BetterTabsCloseOthers` | Close other buffers in window |
 | `:BetterTabsClose` | Clear all buffer ownership from window |
 | `:BetterTabsInfo` | Show current window's buffer list |
