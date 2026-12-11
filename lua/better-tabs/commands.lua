@@ -65,7 +65,13 @@ function M.close_buffer()
         if vim.api.nvim_buf_is_valid(new_buf) then
             vim.api.nvim_win_set_buf(win, new_buf)
         end
+    elseif #vim.tbl_filter(function(w)
+        return vim.api.nvim_win_get_config(w).relative == ""
+    end, vim.api.nvim_list_wins()) > 1 then
+        -- last buffer of this window: close the window too
+        vim.api.nvim_win_close(win, false)
     else
+        -- only window left: it cannot close, keep an empty buffer
         local empty_buf = vim.api.nvim_create_buf(false, true)
         vim.api.nvim_buf_set_name(empty_buf, "[Empty]")
         vim.api.nvim_win_set_buf(win, empty_buf)
